@@ -14,10 +14,11 @@ Browse **100 dishes from 23 countries**, including Nigeria, Spain, and Japan.
 - Chef inquiry drafts saved on your device
 - Responsive white, green, black, and orange design
 
-## Preview status
+## Live website
 
-This repository contains the source code. The website has **not been published**.
-No custom domain or public website URL has been configured.
+**[Open Global Dish Menu](https://alescodes.github.io/Global-Dish-Menu/)**
+
+Hosted on GitHub Pages. Source code lives on `main`; the built website is on `gh-pages`.
 
 Delivery and pickup coverage is sample data, not confirmed service availability.
 Food photos are illustrative and may not depict the exact dish.
@@ -57,5 +58,12 @@ The static website build is written to `artifacts/world-table/dist/public`.
 
 ## Future updates
 
-Make changes to the website source, run the checks, and commit and push them to this repository.
-Uploading code does not publish the website.
+Make changes to the website source, run the checks, and commit and push them to `main`.
+Build for the GitHub Pages repository path:
+
+```sh
+PORT=5173 BASE_PATH=/Global-Dish-Menu/ NODE_ENV=production pnpm --filter @workspace/world-table run build
+```
+
+Publish the contents of `artifacts/world-table/dist/public` to the root of `gh-pages`, retaining a `.nojekyll` file.
+GitHub Pages serves the root of that branch. A source-only push to `main` does not update the live build.
